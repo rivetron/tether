@@ -4,7 +4,7 @@
 
 # 🔗 Tether
 
-![Go Version](https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white)
+![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)
 ![Pre-commit](https://img.shields.io/badge/Pre--commit-hooks-FAB040?logo=precommit&logoColor=white)
 ![Commitlint](https://img.shields.io/badge/Commitlint-enforced-000000?logo=commitlint&logoColor=white)
 ![Testing](https://img.shields.io/badge/Testing-enabled-success?logo=go&logoColor=white)
@@ -32,7 +32,7 @@
 
 Ensure you have the following installed:
 
-- **Go**: v1.25 or later
+- **Go**: v1.27 or later
 - **Docker & Docker Compose**: For database services
 - **Make**: For development commands
 
