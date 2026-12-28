@@ -68,11 +68,11 @@ func (h *LinkHandler) CreateLink(c *gin.Context) {
 	if err != nil {
 		status := http.StatusInternalServerError
 
-		if err.Error() == "invalid URL format" || err.Error() == "invalid custom code format" {
+		if err.Error() == "invalid URL format" || err.Error() == "invalid custom code" {
 			status = http.StatusBadRequest
 		}
 
-		if err.Error() == "custom code already in use" || err.Error() == "domain is not allowed" {
+		if err.Error() == "custom code already in use" || err.Error() == "domain not allowed" {
 			status = http.StatusConflict
 		}
 
@@ -186,6 +186,15 @@ func (h *LinkHandler) UpdateLink(c *gin.Context) {
 		if err.Error() == "link not found" {
 			status = http.StatusNotFound
 		}
+
+		if err.Error() == "invalid URL format" {
+			status = http.StatusBadRequest
+		}
+
+		if err.Error() == "domain not allowed" {
+			status = http.StatusConflict
+		}
+
 		c.JSON(status, ErrorResponse{
 			Error:   "Failed to update link",
 			Message: err.Error(),
