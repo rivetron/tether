@@ -2,7 +2,7 @@
 
 // Package main provides entry point for the tether service
 // @title tether API
-// @version 1.0.0
+// @version 1.0.1
 // @description A modern, scalable short URL service
 // @termsOfService https://github.com/rivetron/tether
 
