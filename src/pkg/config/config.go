@@ -2,6 +2,7 @@ package config
 
 import (
 	"log"
+	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
@@ -82,7 +83,22 @@ func Load() (*Config, error) {
 		return nil, err
 	}
 
+	// ? Comma-separated env values may contain spaces ("a.com, b.com")
+	config.Security.AllowedOrigins = trimEntries(config.Security.AllowedOrigins)
+	config.Security.BlockedDomains = trimEntries(config.Security.BlockedDomains)
+
 	return &config, nil
+}
+
+func trimEntries(values []string) []string {
+	trimmed := make([]string, 0, len(values))
+	for _, value := range values {
+		if value = strings.TrimSpace(value); value != "" {
+			trimmed = append(trimmed, value)
+		}
+	}
+
+	return trimmed
 }
 
 func setDefaults() {
@@ -143,6 +159,12 @@ func setDefaults() {
 	_ = viper.BindEnv("cache.db", "REDIS_DB")
 	_ = viper.BindEnv("cache.addr", "REDIS_ADDR")
 	_ = viper.BindEnv("cache.password", "REDIS_PASSWORD")
+
+	_ = viper.BindEnv("security.allowed_origins", "ALLOWED_ORIGINS")
+	_ = viper.BindEnv("security.blocked_domains", "BLOCKED_DOMAINS")
+
+	_ = viper.BindEnv("app.enable_stats", "ENABLE_STATS")
+	_ = viper.BindEnv("app.enable_geoip", "ENABLE_GEOIP")
 
 	_ = viper.BindEnv("logging.level", "LOG_LEVEL")
 }

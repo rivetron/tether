@@ -242,6 +242,10 @@ func (s *LinkService) DeleteLink(ctx context.Context, shortCode string) error {
 // <-------------------- Service Helper Functions -------------------->
 
 func (s *LinkService) IncrementClickCount(ctx context.Context, shortCode string) (*models.ShortLink, error) {
+	if !s.config.App.EnableStats {
+		return s.GetLink(ctx, shortCode)
+	}
+
 	return s.UpdateLink(ctx, shortCode, func(link *models.ShortLink) error {
 		link.ClickCount++
 		return nil
