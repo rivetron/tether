@@ -34,7 +34,7 @@ services:
       timeout: 3s
       retries: 5
 
-  # ? Tether Application
+  # ? tether Application
   tether:
     build: .
     container_name: tether-app

@@ -1,7 +1,7 @@
 //go:build !test
 
-// Package main provides entry point for the Tether service
-// @title Tether API
+// Package main provides entry point for the tether service
+// @title tether API
 // @version 1.0.0
 // @description A modern, scalable short URL service
 // @termsOfService https://github.com/rivetron/tether
@@ -42,7 +42,7 @@ import (
 )
 
 func run() error {
-	log.Println("🔗 Starting Tether...")
+	log.Println("🔗 Starting tether...")
 
 	// ? Load configuration
 	cfg, err := config.Load()
@@ -57,7 +57,7 @@ func run() error {
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer cancel()
 
-	log.Printf("🚀 Starting Tether server on port %d", cfg.Server.Port)
+	log.Printf("🚀 Starting tether server on port %d", cfg.Server.Port)
 
 	// ? Initialize Database
 	dbConfig := database.Config{
@@ -135,7 +135,7 @@ func run() error {
 		r.Use(gin.Logger())
 	}
 
-	// ? Setup all routes following Helix structure
+	// ? Setup all routes following helix structure
 	routes.SetupRoutes(r, cfg, healthHandler, linkHandler)
 
 	// ? Http server
@@ -159,7 +159,7 @@ func run() error {
 	// * Wait for interrupt signal
 	<-ctx.Done()
 
-	log.Println("🛑 Shutting down Tether server...")
+	log.Println("🛑 Shutting down tether server...")
 
 	// * Graceful shutdown with timeout
 	shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -168,7 +168,7 @@ func run() error {
 	if err := server.Shutdown(shutdownCtx); err != nil {
 		log.Printf("⚠️ Server forced to shutdown: %v", err)
 	} else {
-		log.Println("✅ Tether server shutdown completed")
+		log.Println("✅ tether server shutdown completed")
 	}
 
 	return nil

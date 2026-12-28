@@ -6,7 +6,7 @@
     "swagger": "2.0",
     "info": {
         "description": "A modern, scalable short URL service",
-        "title": "Tether API",
+        "title": "tether API",
         "termsOfService": "https://github.com/rivetron/tether",
         "contact": {},
         "license": {
