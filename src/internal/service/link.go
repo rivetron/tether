@@ -162,7 +162,7 @@ func (s *LinkService) GetLink(ctx context.Context, shortCode string) (*models.Sh
 		}
 	}
 
-	if err := s.cache.Set(ctx, cacheKey, link, cacheTTL); err != nil {
+	if err := s.cache.Set(ctx, cacheKey, linkPtr, cacheTTL); err != nil {
 		log.Printf("Failed to cache link: %v", err)
 	}
 
