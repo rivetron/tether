@@ -22,14 +22,14 @@ type Config struct {
 }
 
 func Connect(ctx context.Context, config Config) (*MongoDB, error) {
-	// * Validate pool sizes to prevent overflow
-	maxPoolSize := uint64(config.MaxPoolSize)
-	minPoolSize := uint64(config.MinPoolSize)
-	if config.MaxPoolSize <= 0 {
-		maxPoolSize = 100
+	// * Only convert positive pool sizes to prevent overflow
+	maxPoolSize := uint64(100)
+	minPoolSize := uint64(10)
+	if config.MaxPoolSize > 0 {
+		maxPoolSize = uint64(config.MaxPoolSize)
 	}
-	if config.MinPoolSize <= 0 {
-		minPoolSize = 10
+	if config.MinPoolSize > 0 {
+		minPoolSize = uint64(config.MinPoolSize)
 	}
 
 	clientOptions := options.Client().
