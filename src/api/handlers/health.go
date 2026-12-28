@@ -89,7 +89,7 @@ func (h *HealthHandler) Health(c *gin.Context) {
 	response := HealthResponse{
 		Status:    overallStatus,
 		Timestamp: time.Now().UTC().Format(time.RFC3339),
-		Version:   "1.0.0",
+		Version:   "1.0.1",
 		Services:  services,
 	}
 
