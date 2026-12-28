@@ -28,22 +28,13 @@ func NewLinkService(linkRepo *repository.LinkRepository, cache *cache.Redis, con
 }
 
 func (s *LinkService) CreateLink(ctx context.Context, req *models.CreateLinkRequest, creatorIP string) (*models.ShortLink, error) {
-	// ? Validate the original URL
-	if !utils.IsValidURL(req.OriginalURL) {
-		return nil, fmt.Errorf("invalid URL format")
-	}
-
-	// ? Normalize the URL
-	normalizedURL := utils.NormalizeURL(req.OriginalURL)
-
-	// ? Check if domain is blocked
-	if utils.IsBlockedDomain(normalizedURL, s.config.Security.BlockedDomains) {
-		return nil, fmt.Errorf("domain not allowed")
+	normalizedURL, err := s.validateURL(req.OriginalURL)
+	if err != nil {
+		return nil, err
 	}
 
 	// * Generate a valid short-code
 	var shortCode string
-	var err error
 
 	if req.CustomCode != nil && *req.CustomCode != "" {
 		customCode := utils.SanitizeCustomCode(*req.CustomCode)
@@ -162,7 +153,7 @@ func (s *LinkService) GetLink(ctx context.Context, shortCode string) (*models.Sh
 		}
 	}
 
-	if err := s.cache.Set(ctx, cacheKey, link, cacheTTL); err != nil {
+	if err := s.cache.Set(ctx, cacheKey, linkPtr, cacheTTL); err != nil {
 		log.Printf("Failed to cache link: %v", err)
 	}
 
@@ -181,8 +172,17 @@ func (s *LinkService) UpdateLink(
 	}
 
 	// * Apply mutation and handle its error
+	previousURL := link.OriginalURL
 	if err := mutate(link); err != nil {
 		return nil, err
+	}
+
+	// ? A changed URL must pass the same checks as a new one
+	if link.OriginalURL != previousURL {
+		link.OriginalURL, err = s.validateURL(link.OriginalURL)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	// * Central TTL validation: ensure ExpiresAt does not exceed MaxTTL
@@ -242,6 +242,10 @@ func (s *LinkService) DeleteLink(ctx context.Context, shortCode string) error {
 // <-------------------- Service Helper Functions -------------------->
 
 func (s *LinkService) IncrementClickCount(ctx context.Context, shortCode string) (*models.ShortLink, error) {
+	if !s.config.App.EnableStats {
+		return s.GetLink(ctx, shortCode)
+	}
+
 	return s.UpdateLink(ctx, shortCode, func(link *models.ShortLink) error {
 		link.ClickCount++
 		return nil
@@ -296,6 +300,20 @@ func (s *LinkService) CleanupExpiredLinks(ctx context.Context) (int, error) {
 }
 
 // <-------------------- Helper Functions -------------------->
+
+// validateURL checks the URL format and blocked domains, and returns the normalized URL
+func (s *LinkService) validateURL(originalURL string) (string, error) {
+	if !utils.IsValidURL(originalURL) {
+		return "", fmt.Errorf("invalid URL format")
+	}
+
+	normalizedURL := utils.NormalizeURL(originalURL)
+	if utils.IsBlockedDomain(normalizedURL, s.config.Security.BlockedDomains) {
+		return "", fmt.Errorf("domain not allowed")
+	}
+
+	return normalizedURL, nil
+}
 
 func (s *LinkService) generateUniqueShortCode(ctx context.Context) (string, error) {
 	maxAttempts := 10

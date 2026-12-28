@@ -314,9 +314,26 @@ func clearEnv(t *testing.T) {
 		"MONGO_URI", "MONGO_DATABASE",
 		"REDIS_ADDR", "REDIS_PASSWORD", "REDIS_DB",
 		"LOG_LEVEL",
+		"ALLOWED_ORIGINS", "BLOCKED_DOMAINS", "ENABLE_STATS", "ENABLE_GEOIP",
 	}
 
 	for _, v := range envVars {
 		_ = os.Unsetenv(v)
 	}
+}
+
+func TestLoad_SecurityAndFeatureFlags(t *testing.T) {
+	clearEnv(t)
+	t.Setenv("ALLOWED_ORIGINS", "https://a.example, https://b.example")
+	t.Setenv("BLOCKED_DOMAINS", "bad.example, *.evil.example,")
+	t.Setenv("ENABLE_STATS", "false")
+	t.Setenv("ENABLE_GEOIP", "false")
+
+	config, err := Load()
+	require.NoError(t, err)
+
+	assert.Equal(t, []string{"https://a.example", "https://b.example"}, config.Security.AllowedOrigins)
+	assert.Equal(t, []string{"bad.example", "*.evil.example"}, config.Security.BlockedDomains)
+	assert.False(t, config.App.EnableStats)
+	assert.False(t, config.App.EnableGeoIP)
 }

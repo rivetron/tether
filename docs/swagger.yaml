@@ -140,7 +140,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
   termsOfService: https://github.com/rivetron/tether
-  title: Tether API
+  title: tether API
   version: 1.0.0
 paths:
   /{shortCode}:

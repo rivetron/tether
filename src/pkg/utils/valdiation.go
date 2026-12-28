@@ -80,7 +80,7 @@ func IsBlockedDomain(urlStr string, blockedDomains []string) bool {
 		// * Subdomain match
 		if strings.HasPrefix(blocked, "*.") {
 			domain := blocked[2:]
-			if host == domain || strings.HasPrefix(host, "."+domain) {
+			if host == domain || strings.HasSuffix(host, "."+domain) {
 				return true
 			}
 		}

@@ -536,7 +536,7 @@ var SwaggerInfo = &swag.Spec{
 	Host:             "localhost:5000",
 	BasePath:         "/",
 	Schemes:          []string{"http", "https"},
-	Title:            "Tether API",
+	Title:            "tether API",
 	Description:      "A modern, scalable short URL service",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,

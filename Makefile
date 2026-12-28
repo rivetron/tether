@@ -11,7 +11,7 @@ RED=\033[0;31m
 NC=\033[0m
 
 help: ## 📋 Show available commands
-	@echo "🔗 Tether - Available Commands:"
+	@echo "🔗 tether - Available Commands:"
 	@echo ""
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  $(GREEN)%-15s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
@@ -94,7 +94,7 @@ setup: ## 🛠️ Setup development environment
 	@go mod tidy
 	@echo "$(GREEN)✅ Setup complete$(NC)"
 
-# Tether specific commands
+# tether specific commands
 docker-up: ## 🐳 Start Docker services (MongoDB + Redis)
 	@echo "$(YELLOW)🐳 Starting Docker services...$(NC)"
 	@docker-compose up -d mongodb redis

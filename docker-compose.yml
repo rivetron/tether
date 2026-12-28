@@ -34,7 +34,7 @@ services:
       timeout: 3s
       retries: 5
 
-  # ? Tether Application
+  # ? tether Application
   tether:
     build: .
     container_name: tether-app
@@ -47,6 +47,10 @@ services:
       - REDIS_PASSWORD=tether123
       - SERVER_PORT=5000
       - BASE_URL=http://localhost:5000
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+      - BLOCKED_DOMAINS=${BLOCKED_DOMAINS:-}
+      - ENABLE_STATS=${ENABLE_STATS:-true}
+      - ENABLE_GEOIP=${ENABLE_GEOIP:-true}
     depends_on:
       redis:
         condition: service_healthy

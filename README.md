@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="logo.svg" alt="Tether Logo">
+  <img src="logo.svg" alt="tether Logo">
 </p>
 
-# 🔗 Tether
+# 🔗 tether
 
-![Go Version](https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white)
+![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)
 ![Pre-commit](https://img.shields.io/badge/Pre--commit-hooks-FAB040?logo=precommit&logoColor=white)
 ![Commitlint](https://img.shields.io/badge/Commitlint-enforced-000000?logo=commitlint&logoColor=white)
 ![Testing](https://img.shields.io/badge/Testing-enabled-success?logo=go&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow?logo=open-source-initiative&logoColor=white)
 
-**Tether** is a production-ready short URL service built on the Helix framework, demonstrating clean architecture and industry best practices.
+**tether** is a production-ready short URL service built on the helix framework, demonstrating clean architecture and industry best practices.
 
 ---
 
@@ -32,7 +32,7 @@
 
 Ensure you have the following installed:
 
-- **Go**: v1.25 or later
+- **Go**: v1.27 or later
 - **Docker & Docker Compose**: For database services
 - **Make**: For development commands
 
@@ -54,7 +54,7 @@ Ensure you have the following installed:
    docker-compose up -d
    ```
 
-3. **Run Tether:**
+3. **Run tether:**
 
    ```bash
    make dev  # Development with hot reload
@@ -106,7 +106,7 @@ curl http://localhost:5000/api/links/abc123/stats
 
 ### 📚 API Documentation
 
-Tether includes comprehensive Swagger/OpenAPI documentation:
+tether includes comprehensive Swagger/OpenAPI documentation:
 
 - **Interactive UI**: Visit `http://localhost:5000/docs/` for the Swagger UI
 - **JSON Spec**: Available at `http://localhost:5000/docs/swagger.json`
@@ -130,5 +130,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) fi
 
 - Inspired by **Go best practices** and **clean architecture principles**
 - Built for developers who value **maintainable** and **scalable** code
-- Named **Tether** for its spiral structure that represents growth and evolution
+- Named **tether** for its spiral structure that represents growth and evolution
 - Made with ❤️ to accelerate Go development and reduce boilerplate
